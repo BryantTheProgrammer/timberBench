@@ -1,10 +1,9 @@
-import { DESIGNS, STOCK, LENGTHS, MATTRESSES, defaults, geometry, calculate, stockSetting, hardwareSetting, inches, dollars, nominal } from './model.mjs';
-import { draw } from './drawing.mjs';
-import { CATALOG, covered, hasTool, readShelf, SHELF_KEY, toolGroups } from './tools-model.mjs';
-import { shelfIcon } from './tool-art.mjs';
+import { DESIGNS, STOCK, LENGTHS, MATTRESSES, defaults, geometry, calculate, stockSetting, hardwareSetting, inches, dollars, nominal } from './model.js';
+import { draw } from './drawing.js';
+import { CATALOG, covered, hasTool, readShelf, SHELF_KEY, toolGroups } from './tools-model.js';
+import { shelfIcon } from './tool-art.js';
 
 const iconPaths = {
-  lock: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v2"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
   tag: '<path d="M20 13.5 13.5 20a2 2 0 0 1-2.8 0L4 13.3V4h9.3l6.7 6.7a2 2 0 0 1 0 2.8Z"/><circle cx="8.5" cy="8.5" r="1"/>',
   list: '<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2m-6 6h6m-6 4h6"/>',
@@ -304,7 +303,6 @@ function showProject() {
 }
 
 $('shelf-link').insertAdjacentHTML('afterbegin', shelfIcon);
-$('private-label').innerHTML = icon('lock', 17) + '<span>Private<span class="privacy-detail"> workspace</span></span>';
 $('note-icon').innerHTML = icon('info', 19);
 $('price-icon').innerHTML = icon('tag', 17);
 

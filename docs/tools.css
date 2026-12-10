@@ -145,8 +145,6 @@
 }
 
 @media (max-width: 1050px) {
-  .header-actions .private span { display: none; }
-  .header-actions .private { padding: 5px; }
   .project-heading { align-items: start; flex-wrap: wrap; gap: 7px; }
 }
 @media (max-width: 880px) {
@@ -159,7 +157,6 @@
 @media (max-width: 610px) {
   .header-actions { gap: 4px; }
   .header-actions .shelf-link { padding-inline: 8px; }
-  .header-actions .private { padding: 4px; }
   .shelf-layout { padding: 16px 11px 38px; }
   .shelf-intro { align-items: start; flex-wrap: wrap; gap: 8px; margin-bottom: 11px; }
   .shelf-intro p { margin-top: 5px; }
@@ -183,6 +180,5 @@
 }
 
 @media (max-width: 350px) {
-  .header-actions .private { display: none; }
   .plan-tool-row { flex-direction: column; gap: 4px; }
 }

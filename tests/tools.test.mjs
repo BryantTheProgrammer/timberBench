@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CATALOG, covered, emptyShelf, hasTool, normalizeShelf, toolGroups, toolsFor } from '../dist/tools-model.mjs';
+import { CATALOG, covered, emptyShelf, hasTool, normalizeShelf, toolGroups, toolsFor } from '../docs/tools-model.js';
 
 test('an empty shelf has no owned tools or covered groups', () => {
   const shelf = emptyShelf();
