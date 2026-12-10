@@ -6,17 +6,12 @@ const iconPaths = {
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
   tag: '<path d="M20 13.5 13.5 20a2 2 0 0 1-2.8 0L4 13.3V4h9.3l6.7 6.7a2 2 0 0 1 0 2.8Z"/><circle cx="8.5" cy="8.5" r="1"/>',
   list: '<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2m-6 6h6m-6 4h6"/>',
-  cube: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9L4 7.5m8 4.5 8-4.5M12 12v9"/>',
-  top: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14h16"/>',
-  ruler: '<path d="M3 8h18v8H3zm4 0v4m5-4v3m5-3v4"/>',
-  wood: '<path d="m3 8 8-4 10 5v7l-8 4-10-5Zm0 0 10 5 8-4m-8 4v7"/>',
-  money: '<circle cx="12" cy="12" r="9"/><path d="M15 8h-4a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4H9m3-10v2m0 8v2"/>',
 };
 const icon = (name, size = 18) => '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + iconPaths[name] + '</svg>';
 const $ = id => document.getElementById(id);
 const storeKey = 'timberbench-planner-v1';
-const inputs = [['dimensions', 'Dimensions', 'ruler'], ['materials', 'Lumber & prices', 'wood'], ['pricing', 'Labor & margin', 'money']];
-const outputs = [['cuts', 'Cut list'], ['shopping', 'Shopping list'], ['hardware', 'Hardware']];
+const inputs = [['dimensions', 'Dimensions'], ['materials', 'Lumber & Prices'], ['pricing', 'Labor & Margin']];
+const outputs = [['cuts', 'Cut List'], ['shopping', 'Shopping List'], ['hardware', 'Hardware']];
 const dimensionsFor = ['Width', 'Depth', 'Height'];
 let saved;
 try { saved = JSON.parse(localStorage.getItem(storeKey)) || {}; } catch { saved = {}; }
@@ -87,9 +82,9 @@ function group(title, description, content) {
 }
 
 function drawTabs(node, tabList, active, panel) {
-  node.innerHTML = tabList.map(([id, title, symbol]) => '<button type="button" id="tab-' + id + '" role="tab" aria-controls="' + panel +
+  node.innerHTML = tabList.map(([id, title]) => '<button type="button" id="tab-' + id + '" role="tab" aria-controls="' + panel +
     '" aria-selected="' + (id === active) + '" tabindex="' + (id === active ? 0 : -1) + '" data-tab="' + id + '">' +
-    (symbol ? icon(symbol, 17) : '') + title + '</button>').join('');
+    title + '</button>').join('');
   $(panel).setAttribute('aria-labelledby', 'tab-' + active);
 }
 
@@ -108,8 +103,8 @@ function drawThumbnails() {
 }
 
 function renderView() {
-  $('view-switch').innerHTML = [['iso', '3D', 'cube'], ['top', 'Top', 'top']].map(([id, label, symbol]) =>
-    '<button type="button" aria-label="' + label + ' view" aria-pressed="' + (view === id) + '" data-view="' + id + '">' + icon(symbol, 15) + label + '</button>').join('');
+  $('view-switch').innerHTML = [['iso', '3D', '3D view'], ['top', 'Top', 'Top view']].map(([id, label, description]) =>
+    '<button type="button" aria-label="' + description + '" aria-pressed="' + (view === id) + '" data-view="' + id + '">' + label + '</button>').join('');
 }
 
 function renderSettings() {
@@ -275,7 +270,7 @@ function showProject() {
   update(true);
 }
 
-$('private-label').innerHTML = icon('lock', 17) + 'Private workspace';
+$('private-label').innerHTML = icon('lock', 17) + '<span>Private<span class="privacy-detail"> workspace</span></span>';
 $('note-icon').innerHTML = icon('info', 19);
 $('price-icon').innerHTML = icon('tag', 17);
 
@@ -399,3 +394,7 @@ $('reset-dialog').addEventListener('close', event => {
 showProject();
 new ResizeObserver(renderDrawing).observe($('stage'));
 new ResizeObserver(drawThumbnails).observe($('projects'));
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  renderDrawing();
+  drawThumbnails();
+});

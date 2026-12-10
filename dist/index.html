@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f3eb">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f4f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171819" media="(prefers-color-scheme: dark)">
   <meta name="description" content="A private furniture design, estimating, and shopping workspace.">
   <title>Timberbench · Furniture planner</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
@@ -14,6 +16,11 @@
   <header class="topbar">
     <div class="header-inner">
       <div class="brand"><img src="mark.svg" alt="" width="38" height="38"><div><div class="brand-name">Timberbench</div><div class="brand-desc">Furniture planner</div></div></div>
+      <nav class="toolbar-links" aria-label="Planner sections">
+        <a href="#preview">Preview</a>
+        <a href="#configure">Configure</a>
+        <a href="#results">Estimate</a>
+      </nav>
       <div class="private" id="private-label"></div>
     </div>
   </header>
@@ -32,8 +39,8 @@
         <a class="status" href="#assumptions"><span aria-hidden="true"></span>Concept only</a>
       </div>
       <div class="overview">
-        <figure class="card drawing-card">
-          <div class="card-top"><h2>Design preview</h2><div class="view-switch" id="view-switch" aria-label="Drawing view"></div></div>
+        <figure class="card drawing-card" id="preview">
+          <div class="card-top"><h2>Design preview</h2><div class="view-switch" id="view-switch" role="group" aria-label="Drawing view"></div></div>
           <div class="drawing-stage" id="stage"><canvas id="drawing" role="img" aria-label="Design preview"></canvas><p id="drawing-error" hidden></p></div>
           <figcaption id="dimensions-caption"></figcaption>
         </figure>
@@ -49,15 +56,15 @@
           </div>
         </section>
       </div>
-      <section class="card configure" aria-labelledby="configure-title">
+      <section class="card configure" id="configure" aria-labelledby="configure-title">
         <div class="section-top"><div><h2 id="configure-title">Configure design</h2><p id="autosave">Changes are saved in this browser.</p></div><button class="text-button" id="reset" type="button">Reset design</button></div>
         <div class="tabs" id="input-tabs" role="tablist" aria-label="Design settings"></div>
-        <div class="settings-panel" id="settings-panel" role="tabpanel"></div>
+        <div class="settings-panel" id="settings-panel" role="tabpanel" tabindex="0"></div>
       </section>
       <section class="card results" id="results" aria-labelledby="results-title">
         <div class="section-top"><div><h2 id="results-title">Build estimate</h2><p id="results-summary"></p></div></div>
         <div class="tabs" id="result-tabs" role="tablist" aria-label="Estimate details"></div>
-        <div class="result-panel" id="result-panel" role="tabpanel"></div>
+        <div class="result-panel" id="result-panel" role="tabpanel" tabindex="0"></div>
       </section>
       <details class="card assumptions" id="assumptions">
         <summary>Plan assumptions &amp; verification</summary>

@@ -67,6 +67,8 @@ export function draw(canvas, id, plan, view = 'iso', small = false) {
   const ctx = canvas.getContext('2d');
   ctx.scale(ratio, ratio);
   if (!plan) return;
+  const appearance = getComputedStyle(canvas);
+  const paint = property => appearance.getPropertyValue(property).trim();
   const [w, d, h] = plan.dims;
   const top = view === 'top';
   const raw = top ? (x, y) => [x, y] : (x, y, z) => [x * .88 - y * .62, x * .31 + y * .36 - z * .88];
@@ -106,7 +108,7 @@ export function draw(canvas, id, plan, view = 'iso', small = false) {
     ctx.stroke();
   }
   const floor = [project(-1,-1,0), project(w + 3,-1,0), project(w + 3,d + 3,0), project(-1,d + 3,0)];
-  if (!top) polygon(floor.map(([x, y]) => [x + (small ? 1 : 5), y + (small ? 2 : 8)]), 'rgba(55,59,41,.075)');
+  if (!top) polygon(floor.map(([x, y]) => [x + (small ? 1 : 5), y + (small ? 2 : 8)]), paint('--drawing-shadow'));
   const visible = components(id, plan);
   if (top) visible.sort((a, b) => a.z + a.h - b.z - b.h);
   for (const { x, y, z, w: bw, l, h: bh, color } of visible) {
@@ -127,7 +129,7 @@ export function draw(canvas, id, plan, view = 'iso', small = false) {
   }
   if (small) return;
   function dimension(a, b, label) {
-    const color = '#52634f';
+    const color = paint('--drawing-ink');
     line(a,b,color,.9);
     const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const nx = -(b[1] - a[1]) / length * 4;
@@ -135,13 +137,13 @@ export function draw(canvas, id, plan, view = 'iso', small = false) {
     for (const [x,y] of [a,b]) line([x-nx,y-ny],[x+nx,y+ny],color,1);
     const x = (a[0]+b[0])/2;
     const y = (a[1]+b[1])/2;
-    ctx.font = '600 12px system-ui, sans-serif';
+    ctx.font = '600 ' + paint('--drawing-text-size') + ' ' + paint('--sans');
     const size = ctx.measureText(label).width;
-    ctx.fillStyle = '#f6f3e9';
+    ctx.fillStyle = paint('--drawing-paper');
     ctx.fillRect(x - size / 2 - 4, y - 9, size + 8, 18);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#3e5340';
+    ctx.fillStyle = color;
     ctx.fillText(label,x,y);
   }
   const offset = (point, dx, dy) => [point[0] + dx, point[1] + dy];
