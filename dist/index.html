@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3eb">
+  <meta name="description" content="A private furniture design, estimating, and shopping workspace.">
+  <title>Timberbench · Furniture planner</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="header-inner">
+      <div class="brand"><img src="mark.svg" alt="" width="38" height="38"><div><div class="brand-name">Timberbench</div><div class="brand-desc">Furniture planner</div></div></div>
+      <div class="private" id="private-label"></div>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar" aria-label="Furniture designs">
+      <div class="rail-heading"><h2>Your designs</h2></div>
+      <nav class="projects" id="projects" aria-label="Designs"></nav>
+      <section class="workshop-note" aria-labelledby="note-title">
+        <div class="note-icon" aria-hidden="true" id="note-icon"></div>
+        <div><h2 id="note-title">Workshop note</h2><p>These concepts estimate parts and cost. Have the structure, joinery and hardware reviewed before building or selling.</p><a href="#assumptions" id="assumptions-link">Read plan assumptions</a></div>
+      </section>
+    </aside>
+    <section class="workspace" aria-labelledby="project-title">
+      <div class="project-heading">
+        <div><div class="eyebrow" id="category"></div><h1 id="project-title"></h1><p id="description"></p></div>
+        <a class="status" href="#assumptions"><span aria-hidden="true"></span>Concept only</a>
+      </div>
+      <div class="overview">
+        <figure class="card drawing-card">
+          <div class="card-top"><h2>Design preview</h2><div class="view-switch" id="view-switch" aria-label="Drawing view"></div></div>
+          <div class="drawing-stage" id="stage"><canvas id="drawing" role="img" aria-label="Design preview"></canvas><p id="drawing-error" hidden></p></div>
+          <figcaption id="dimensions-caption"></figcaption>
+        </figure>
+        <section class="card estimate-card" aria-labelledby="estimate-title">
+          <div class="estimate-head">
+            <div class="estimate-label" id="estimate-title"><span aria-hidden="true" id="price-icon"></span> Suggested selling price</div>
+            <div class="selling-price" id="selling-price"></div>
+            <div class="margin-caption" id="margin-caption"></div>
+          </div>
+          <div class="estimate-detail">
+            <dl id="estimate-breakdown"></dl>
+            <button class="shop-button" id="shop-button" type="button"></button>
+          </div>
+        </section>
+      </div>
+      <section class="card configure" aria-labelledby="configure-title">
+        <div class="section-top"><div><h2 id="configure-title">Configure design</h2><p id="autosave">Changes are saved in this browser.</p></div><button class="text-button" id="reset" type="button">Reset design</button></div>
+        <div class="tabs" id="input-tabs" role="tablist" aria-label="Design settings"></div>
+        <div class="settings-panel" id="settings-panel" role="tabpanel"></div>
+      </section>
+      <section class="card results" id="results" aria-labelledby="results-title">
+        <div class="section-top"><div><h2 id="results-title">Build estimate</h2><p id="results-summary"></p></div></div>
+        <div class="tabs" id="result-tabs" role="tablist" aria-label="Estimate details"></div>
+        <div class="result-panel" id="result-panel" role="tabpanel"></div>
+      </section>
+      <details class="card assumptions" id="assumptions">
+        <summary>Plan assumptions &amp; verification</summary>
+        <div id="assumption-body"></div>
+      </details>
+    </section>
+  </main>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <form method="dialog"><h2 id="reset-title">Reset this design?</h2><p>This restores the starter dimensions, prices and shopping checklist for the selected design.</p><div class="dialog-actions"><button value="cancel" class="secondary-button" autofocus>Cancel</button><button value="reset" class="shop-button">Reset design</button></div></form>
+  </dialog>
+  <noscript>This planner requires JavaScript for its controls and estimates.</noscript>
+</body>
+</html>
