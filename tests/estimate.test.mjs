@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DESIGNS, MATTRESSES, STOCK, KERF, TRIM, calculate, defaults, pack } from '../dist/model.mjs';
+import { DESIGNS, MATTRESSES, STOCK, KERF, TRIM, calculate, defaults, pack } from '../docs/model.js';
 
 test('queen dims, slat spacing, cut lengths and default estimate', () => {
   const estimate = calculate('bed', defaults('bed'));

@@ -1,6 +1,6 @@
-import { DESIGNS } from './model.mjs';
-import { CATALOG, CATEGORIES, hasTool, toolsFor, SHELF_KEY, readShelf, writeShelf, escapeHtml } from './tools-model.mjs';
-import { toolArt, shelfIcon } from './tool-art.mjs';
+import { DESIGNS } from './model.js';
+import { CATALOG, CATEGORIES, hasTool, toolsFor, SHELF_KEY, readShelf, writeShelf, escapeHtml } from './tools-model.js';
+import { toolArt, shelfIcon } from './tool-art.js';
 
 const $ = id => document.getElementById(id);
 const catalogNode = $('tool-catalog');

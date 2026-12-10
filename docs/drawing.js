@@ -1,4 +1,4 @@
-import { inches } from './model.mjs';
+import { inches } from './model.js';
 
 const palettes = {
   frame: ['#c89762', '#aa7141', '#bb8150'],

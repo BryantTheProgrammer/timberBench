@@ -47,19 +47,6 @@ body:has(#results:target) .toolbar-links a[href="#results"] {
   background: var(--selected);
   color: var(--tint-ink);
 }
-.private {
-  justify-self: end;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--secondary);
-  padding: 7px 11px;
-  border: 1px solid var(--line);
-  border-radius: 100px;
-  font-size: .8rem;
-  font-weight: 600;
-}
-
 .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(20px, 2.5vw, 36px); padding-top: 34px; padding-bottom: 62px; align-items: start; }
 .sidebar, .workspace { min-width: 0; }
 .sidebar {
@@ -352,8 +339,6 @@ dialog p { color: var(--secondary); margin-block: 8px 17px; }
   .header-inner { grid-template-columns: minmax(0, 1fr) auto; min-height: 60px; padding-inline: 13px; gap: 8px; }
   .brand img { width: 34px; height: 34px; }
   .toolbar-links { display: none; }
-  .private { gap: 4px; padding: 5px 7px; font-size: .75rem; }
-  .private svg { width: 14px; }
   .layout { padding-inline: 11px; gap: 17px; }
   .projects { gap: 5px; }
   .project-choice { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px; padding: 4px; min-height: 81px; border-radius: 12px; }
@@ -392,10 +377,6 @@ dialog p { color: var(--secondary); margin-block: 8px 17px; }
   tr > :last-child { padding-inline-end: 10px; }
   table { font-size: .85rem; }
   .table-note, .shop-total, .assumptions { padding-inline: 11px; }
-}
-
-@media (max-width: 355px) {
-  .privacy-detail { display: none; }
 }
 
 @media (max-width: 340px) {
