@@ -1,0 +1,72 @@
+:root {
+  color-scheme: light dark;
+
+  --page: #F5F4F0;
+  --surface: #FFFFFF;
+  --stone: #E9E8E2;
+  --tint: #52694F;
+  --ink: #252825;
+  --muted: #737970;
+  --selected: #D5DDD2;
+  --line: #E2E1DB;
+
+  /* Readable over white, stone and the selected surface. */
+  --secondary: color-mix(in srgb, var(--muted) 70%, var(--ink));
+  --tint-ink: color-mix(in srgb, var(--tint) 75%, var(--ink));
+  --tint-hover: color-mix(in srgb, var(--tint) 72%, var(--ink));
+  --selection-line: color-mix(in srgb, var(--tint) 28%, var(--selected));
+  --glass: color-mix(in srgb, var(--page) 91%, transparent);
+  --control-line: var(--muted);
+  --button: var(--tint);
+  --button-hover: var(--tint-hover);
+  --button-text: var(--surface);
+  --status-ink: var(--secondary);
+  --status-bg: var(--stone);
+  --error: #A13327;
+  --dialog-scrim: rgb(37 40 37 / .48);
+
+  --drawing-paper: var(--page);
+  --drawing-ink: var(--secondary);
+  --drawing-grid: color-mix(in srgb, var(--muted) 23%, transparent);
+  --drawing-shadow: rgb(37 40 37 / .12);
+  --drawing-text-size: 13px;
+  --tool-outline: #454A42;
+  --tool-grip: #8B9D87;
+  --tool-metal: #D9DED6;
+  --tool-handle: #D2BD98;
+
+  --elevation: 0 1px 2px rgb(37 40 37 / .04), 0 5px 18px rgb(37 40 37 / .045);
+  --dialog-shadow: 0 12px 40px rgb(37 40 37 / .18);
+  --segment-shadow: 0 1px 2px rgb(37 40 37 / .08);
+  --radius: 20px;
+  --radius-inset: 14px;
+  --radius-control: 10px;
+  --sans: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #20221F;
+    --surface: #292C27;
+    --stone: #31352E;
+    --tint: #A9BDA4;
+    --ink: #F1F2ED;
+    --muted: #A2A89D;
+    --selected: #3D4B39;
+    --line: #42463F;
+
+    --secondary: color-mix(in srgb, var(--muted) 63%, var(--ink));
+    --tint-hover: #C8D6C3;
+    --button-text: #20271F;
+    --error: #FFB5A9;
+    --dialog-scrim: rgb(0 0 0 / .58);
+    --drawing-shadow: rgb(0 0 0 / .32);
+    --tool-outline: #D9DDD3;
+    --tool-grip: #53684E;
+    --tool-metal: #50564E;
+    --tool-handle: #7B674A;
+    --elevation: 0 1px 2px rgb(0 0 0 / .12), 0 5px 18px rgb(0 0 0 / .13);
+    --dialog-shadow: 0 12px 40px rgb(0 0 0 / .37);
+    --segment-shadow: 0 1px 2px rgb(0 0 0 / .20);
+  }
+}
