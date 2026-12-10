@@ -1,0 +1,208 @@
+.header-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.shelf-header { grid-template-columns: minmax(0, 1fr) auto; }
+.shelf-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: var(--tint-soft);
+  color: var(--tint);
+  text-decoration: none;
+  font-weight: 670;
+  font-size: .87rem;
+  white-space: nowrap;
+}
+.shelf-link:hover { color: var(--tint-hover); text-decoration: underline; }
+.project-heading-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+#result-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.shelf-layout {
+  max-width: 1310px;
+  margin-inline: auto;
+  padding: 30px clamp(16px, 4vw, 54px) 60px;
+}
+.shelf-intro { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 19px; }
+.shelf-intro p { margin-top: 8px; color: var(--secondary); }
+.shelf-intro .shop-button { white-space: nowrap; }
+.shelf-intro .shop-button span { font-size: 1.13rem; line-height: 1; }
+.shelf-toolbar {
+  padding: 11px 14px;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(200px, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+.shelf-count { display: flex; align-items: center; gap: 8px; color: var(--tint); font-size: .94rem; }
+.shelf-count strong { font-size: 1.14rem; }
+.shelf-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(105px, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border-radius: 13px;
+  background: var(--segment);
+}
+.shelf-filters button {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--secondary);
+  font-weight: 630;
+  font-size: .88rem;
+  padding: 5px 7px;
+}
+.shelf-filters button[aria-pressed="true"] { background: var(--selected); color: var(--ink); box-shadow: var(--segment-shadow); font-weight: 710; }
+.shelf-filters button:focus-visible { outline-offset: -2px; }
+.plan-filter { width: min(100%, 280px); justify-self: end; }
+.plan-filter label { margin-bottom: 2px; }
+.shelf-plan-note, .shelf-save { margin: 8px 2px 0; }
+.shelf-plan-note { color: var(--secondary); font-size: .9rem; }
+.shelf-category { margin-top: 21px; }
+.shelf-category h2 { margin: 0 1px 9px; font-size: 1.27rem; font-weight: 720; letter-spacing: -.025em; }
+.shelf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+.tool-card { display: flex; flex-direction: column; padding: 7px; border-radius: 17px; min-width: 0; }
+.tool-card:target { outline: 2px solid var(--tint); outline-offset: 2px; }
+.tool-artboard {
+  display: grid;
+  min-height: 92px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--thumbnail);
+  background-image: radial-gradient(var(--drawing-grid) .9px, transparent .9px);
+  background-size: 12px 12px;
+}
+.tool-art { width: min(100%, 122px); height: 81px; color: #4c4a40; }
+.tool-art .grip { fill: #526d62; }
+.tool-art .metal { fill: #d9ded8; }
+.tool-art .accent { fill: #d8ae74; }
+.tool-card-content { display: flex; flex-direction: column; flex: 1; padding: 8px 6px 3px; }
+.tool-card h3 { font-size: .99rem; line-height: 1.23; overflow-wrap: anywhere; }
+.tool-purpose, .tool-location { color: var(--secondary); font-size: .85rem; margin-top: 5px; }
+.tool-location { color: var(--tint); overflow-wrap: anywhere; }
+.tool-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; margin-top: auto; padding-top: 8px; }
+.tool-toggle {
+  min-height: 44px;
+  border: 1px solid var(--control-line);
+  border-radius: 100px;
+  background: var(--surface);
+  color: var(--tint);
+  font-size: .83rem;
+  line-height: 1.2;
+  font-weight: 670;
+  padding: 6px 10px;
+}
+.tool-toggle > span { margin-inline-end: 3px; }
+.tool-toggle:hover, .tool-toggle.on-shelf { background: var(--tint-soft); }
+.tool-toggle.on-shelf { border-color: transparent; }
+.tool-edit { padding-inline: 4px; }
+.shelf-empty { margin-top: 18px; padding: 19px; }
+.shelf-empty h2 { font-size: 1.15rem; }
+.shelf-empty p { margin-top: 4px; color: var(--secondary); }
+.shelf-empty .secondary-button { margin-top: 13px; }
+#tool-dialog { width: min(460px, calc(100% - 28px)); }
+#tool-dialog .field + .field { margin-top: 10px; }
+.tool-dialog-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; margin-top: 17px; }
+.tool-dialog-actions .dialog-actions { margin-left: auto; }
+.delete-tool { color: var(--error); }
+
+.plan-tools { padding: 0 17px 14px; }
+.plan-tools-overview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 13px;
+  background: var(--group);
+  border-radius: 13px;
+}
+.plan-tools-overview h3 { font-size: 1.04rem; }
+.plan-tools-overview p, .plan-tool-row p { color: var(--secondary); margin-top: 3px; font-size: .85rem; }
+.plan-tool-list { padding: 0; margin: 6px 0; list-style: none; }
+.plan-tool-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 9px;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 5px;
+}
+.plan-tool-row > div { min-width: 0; }
+.plan-tool-row h3 { font-size: .95rem; font-weight: 680; margin-bottom: 4px; }
+.tool-options, .tool-option { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 5px; }
+.tool-option { background: var(--group); border-radius: 11px; padding-inline: 4px; min-width: 0; }
+.tool-and, .tool-or { color: var(--secondary); font-size: .86rem; font-weight: 620; }
+.tool-or { padding: 0 2px; }
+.tool-reference {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 44px;
+  font-size: .88rem;
+  font-weight: 620;
+  padding: 2px 5px;
+  border-radius: 9px;
+}
+.tool-reference.tool-owned { background: var(--tint-soft); }
+.tool-state { flex: none; margin-top: 1px; padding: 3px 7px; border-radius: 100px; color: var(--status-ink); background: var(--status-bg); font-weight: 650; font-size: .79rem; }
+.tool-state.covered { color: var(--tint); background: var(--tint-soft); }
+.tool-plan-caveat { margin-top: 9px; }
+
+@media (prefers-color-scheme: dark) {
+  .tool-art { color: #171d1b; }
+  .tool-art .grip { fill: #7eab9c; }
+  .tool-art .metal { fill: #c5d9d2; }
+  .tool-art .accent { fill: #deb985; }
+}
+
+@media (max-width: 1050px) {
+  .header-actions .private span { display: none; }
+  .header-actions .private { padding: 5px; }
+  .project-heading { align-items: start; flex-wrap: wrap; gap: 7px; }
+}
+@media (max-width: 880px) {
+  .shelf-toolbar { grid-template-columns: 1fr auto; }
+  .shelf-count { grid-area: 1 / 1; }
+  .shelf-filters { grid-area: 2 / 1 / auto / -1; }
+  .plan-filter { grid-area: 1 / 2; width: 230px; }
+  .shelf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 610px) {
+  .header-actions { gap: 4px; }
+  .header-actions .shelf-link { padding-inline: 8px; }
+  .header-actions .private { padding: 4px; }
+  .shelf-layout { padding: 16px 11px 38px; }
+  .shelf-intro { align-items: start; flex-wrap: wrap; gap: 8px; margin-bottom: 11px; }
+  .shelf-intro p { margin-top: 5px; }
+  .shelf-toolbar { gap: 8px; padding: 8px; }
+  .shelf-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shelf-filters button { font-size: .79rem; }
+  .shelf-count { gap: 4px; font-size: .85rem; }
+  .shelf-count strong { font-size: 1rem; }
+  .plan-filter { width: min(165px, 46vw); }
+  .plan-filter label { font-size: .78rem; }
+  .shelf-category { margin-top: 16px; }
+  .shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tool-artboard { min-height: 75px; }
+  .tool-art { height: 70px; }
+  .tool-card-content { padding-inline: 4px; }
+  .tool-card-actions { gap: 3px; }
+  .plan-tools { padding: 0 10px 12px; }
+  .plan-tools-overview { align-items: start; flex-direction: column; }
+  .plan-tool-row { padding-inline: 3px; }
+}
+
+@media (max-width: 350px) {
+  .header-actions .private { display: none; }
+  .plan-tool-row { flex-direction: column; gap: 4px; }
+}

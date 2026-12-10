@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f4f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171819" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Organize your woodworking tools and check what you need for each furniture plan.">
+  <title>Tool Shelf · Timberbench</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tools.css">
+  <script type="module" src="tools.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="header-inner shelf-header">
+      <div class="brand"><img src="mark.svg" alt="" width="38" height="38"><div><div class="brand-name">Timberbench</div><div class="brand-desc">Furniture planner</div></div></div>
+      <div class="header-actions"><a href="./" class="shelf-link">Furniture Planner</a></div>
+    </div>
+  </header>
+  <main class="shelf-layout">
+    <div class="shelf-intro">
+      <div><h1>Tool Shelf</h1><p>Track what you own, where you keep it, and what each plan calls for.</p></div>
+      <button class="shop-button" type="button" id="add-tool"><span aria-hidden="true">+</span> Add custom tool</button>
+    </div>
+    <section class="shelf-toolbar card" aria-label="Filter tools">
+      <div class="shelf-count" id="owned-count" aria-live="polite"></div>
+      <div class="shelf-filters" id="shelf-filters" role="group" aria-label="Shelf view">
+        <button type="button" data-filter="all" aria-pressed="true">All Tools</button>
+        <button type="button" data-filter="owned" aria-pressed="false">On My Shelf</button>
+        <button type="button" data-filter="unowned" aria-pressed="false">Unowned</button>
+      </div>
+      <div class="field plan-filter"><label for="shelf-plan">Furniture plan</label><select id="shelf-plan"></select></div>
+    </section>
+    <p class="shelf-plan-note" id="shelf-plan-note" hidden></p>
+    <p class="help shelf-save" id="shelf-save">Your shelf is saved in this browser.</p>
+    <div id="tool-catalog"></div>
+  </main>
+  <dialog id="tool-dialog" aria-labelledby="tool-dialog-title">
+    <form id="tool-form">
+      <h2 id="tool-dialog-title">Add a custom tool</h2>
+      <p id="tool-dialog-note"></p>
+      <div class="field" id="custom-name"><label for="tool-name">Tool name</label><input id="tool-name" maxlength="70" required></div>
+      <div class="field" id="custom-category"><label for="tool-category">Category</label><select id="tool-category"></select></div>
+      <div class="field"><label for="tool-location">Storage location <span class="help">(optional)</span></label><input id="tool-location" placeholder="e.g. Garage, top drawer" maxlength="100"></div>
+      <div class="tool-dialog-actions">
+        <button type="button" class="text-button delete-tool" id="delete-tool" hidden>Delete tool</button>
+        <div class="dialog-actions"><button type="button" class="secondary-button" id="cancel-tool">Cancel</button><button class="shop-button" type="submit">Save tool</button></div>
+      </div>
+    </form>
+  </dialog>
+  <noscript>The tool shelf requires JavaScript to track your inventory.</noscript>
+</body>
+</html>

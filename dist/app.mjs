@@ -1,5 +1,7 @@
 import { DESIGNS, STOCK, LENGTHS, MATTRESSES, defaults, geometry, calculate, stockSetting, hardwareSetting, inches, dollars, nominal } from './model.mjs';
 import { draw } from './drawing.mjs';
+import { CATALOG, covered, hasTool, readShelf, SHELF_KEY, toolGroups } from './tools-model.mjs';
+import { shelfIcon } from './tool-art.mjs';
 
 const iconPaths = {
   lock: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v2"/>',
@@ -11,14 +13,16 @@ const icon = (name, size = 18) => '<svg viewBox="0 0 24 24" width="' + size + '"
 const $ = id => document.getElementById(id);
 const storeKey = 'timberbench-planner-v1';
 const inputs = [['dimensions', 'Dimensions'], ['materials', 'Lumber & Prices'], ['pricing', 'Labor & Margin']];
-const outputs = [['cuts', 'Cut List'], ['shopping', 'Shopping List'], ['hardware', 'Hardware']];
+const outputs = [['cuts', 'Cut List'], ['shopping', 'Shopping List'], ['hardware', 'Hardware'], ['tools', 'Tools']];
 const dimensionsFor = ['Width', 'Depth', 'Height'];
 let saved;
 try { saved = JSON.parse(localStorage.getItem(storeKey)) || {}; } catch { saved = {}; }
-let selected = Object.hasOwn(DESIGNS, saved.selected) ? saved.selected : 'bed';
+const page = new URLSearchParams(location.search);
+const linkedPlan = page.get('plan');
+let selected = Object.hasOwn(DESIGNS, linkedPlan) ? linkedPlan : (Object.hasOwn(DESIGNS, saved.selected) ? saved.selected : 'bed');
 const states = Object.fromEntries(Object.keys(DESIGNS).map(id => [id, restore(id, saved.states?.[id])]));
 let settings = 'dimensions';
-let results = 'cuts';
+let results = page.get('view') === 'tools' ? 'tools' : 'cuts';
 let view = 'iso';
 let estimate;
 
@@ -193,6 +197,11 @@ function renderResults() {
   const state = states[selected];
   drawTabs($('result-tabs'), outputs, results, 'result-panel');
   const panel = $('result-panel');
+  if (results === 'tools') {
+    renderPlanTools(panel);
+    $('results-summary').textContent = 'Tool requirements for this design.';
+    return;
+  }
   if (!estimate.lumber) {
     $('results-summary').textContent = 'Set valid dimensions to generate your estimate.';
     panel.innerHTML = '<p class="empty">' + (estimate.dimensionErrors[0]?.message ?? estimate.plan?.problems[0] ?? 'Review your design settings.') + '</p>';
@@ -223,6 +232,30 @@ function renderResults() {
       '<div class="shop-total">' + (state.extra > 0 ? '<p><span>Additional materials</span><strong>' + dollars(state.extra) + '</strong></p>' : '') +
       '<p><span>Estimated material total</span><strong>' + dollars(estimate.materials) + '</strong></p></div>';
   }
+}
+
+function renderPlanTools(panel) {
+  const shelf = readShelf();
+  const rippedPart = estimate.plan?.parts.find(part => part.key === 'planks');
+  const rip = !rippedPart || rippedPart.rip !== null;
+  const groups = toolGroups(selected, { rip });
+  const done = groups.filter(group => covered(group, shelf)).length;
+  const shelfUrl = 'tools.html?plan=' + selected + (rip ? '' : '&amp;rip=0');
+  const rows = groups.map(group => {
+    const ready = covered(group, shelf);
+    const options = group.options.map(option => '<span class="tool-option">' + option.map(id =>
+      '<a href="' + shelfUrl + '#tool-' + id + '" class="tool-reference' + (hasTool(shelf, id) ? ' tool-owned' : '') + '">' +
+      (hasTool(shelf, id) ? '<span aria-label="On shelf">✓</span> ' : '') + CATALOG[id].name + '</a>').join('<span class="tool-and">+</span>') + '</span>')
+      .join('<span class="tool-or">or</span>');
+    return '<li class="plan-tool-row"><div><h3>' + group.name + '</h3><div class="tool-options">' + options + '</div>' +
+      (group.note ? '<p>' + group.note + '</p>' : '') + '</div><span class="tool-state' + (ready ? ' covered' : '') + '">' +
+      (ready ? 'Covered' : 'Need tools') + '</span></li>';
+  }).join('');
+  panel.innerHTML = '<div class="plan-tools"><div class="plan-tools-overview"><div><h3>' + done + ' of ' + groups.length +
+    ' tool groups covered</h3><p>One complete option covers a group. A plus sign joins tools you need together.</p></div><a class="shelf-link" href="' + shelfUrl +
+    '">' + shelfIcon + ' Open Tool Shelf</a></div><ul class="plan-tool-list">' + rows + '</ul>' +
+    '<p class="help tool-plan-caveat">This list is for planning. Confirm tool capacity, setup, dust control and protection for your materials and final joinery. ' +
+    '<a href="https://www.osha.gov/etools/woodworking" target="_blank" rel="noopener">Woodworking safety reference</a></p></div>';
 }
 
 function renderErrors() {
@@ -270,6 +303,7 @@ function showProject() {
   update(true);
 }
 
+$('shelf-link').insertAdjacentHTML('afterbegin', shelfIcon);
 $('private-label').innerHTML = icon('lock', 17) + '<span>Private<span class="privacy-detail"> workspace</span></span>';
 $('note-icon').innerHTML = icon('info', 19);
 $('price-icon').innerHTML = icon('tag', 17);
@@ -355,6 +389,14 @@ $('settings-panel').addEventListener('change', event => {
   document.getElementById(control.id)?.focus({ preventScroll: true });
 });
 
+$('plan-tools-jump').addEventListener('click', event => {
+  event.preventDefault();
+  results = 'tools';
+  renderResults();
+  $('tab-tools').focus({ preventScroll: true });
+  $('results').scrollIntoView({ block: 'start' });
+});
+
 $('shop-button').addEventListener('click', () => {
   results = 'shopping';
   renderResults();
@@ -391,7 +433,20 @@ $('reset-dialog').addEventListener('close', event => {
   update(true);
 });
 
+function refreshToolResults() {
+  if (results === 'tools') renderResults();
+}
+window.addEventListener('storage', event => {
+  if (event.key === SHELF_KEY || event.key === null) refreshToolResults();
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted) refreshToolResults();
+});
+
 showProject();
+if (page.get('view') === 'tools' && location.hash === '#results') {
+  requestAnimationFrame(() => $('results').scrollIntoView({ block: 'start' }));
+}
 new ResizeObserver(renderDrawing).observe($('stage'));
 new ResizeObserver(drawThumbnails).observe($('projects'));
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
